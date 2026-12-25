@@ -1,5 +1,3 @@
-# PEfetch
-
 <div align="center">
 
 <picture>
