@@ -1,124 +1,125 @@
 # PEfetch
 
-**PEfetch** is an offline Windows application that turns Windows Prefetch (`.pf`) records into clear, traceable evidence: what ran, when it ran, and which files and folders it accessed.
+<div align="center">
 
-It is designed for anyone who wants to understand activity on a Windows system — from users checking their own PC to digital forensics and incident response professionals reviewing evidence. PEfetch reads only what is already recorded in Prefetch files. It never modifies, deletes, or uploads anything.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Inter&weight=700&size=40&duration=2400&pause=1600&color=FFFFFF&center=true&vCenter=true&width=600&height=70&lines=HEXAC;PEFETCH">
+  <img alt="HEXAC PEfetch" src="https://readme-typing-svg.demolab.com?font=Inter&weight=700&size=40&duration=2400&pause=1600&color=111111&center=true&vCenter=true&width=600&height=70&lines=HEXAC;PEFETCH">
+</picture>
 
-- Version: `1.0.0`
-- Developer: **HEXAC**
-- Platform: Windows 10 / 11 (64-bit)
-- Pricing: Free
+A Windows Prefetch artifact analyzer for examining program execution history and recorded file activity.
 
----
+![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-111111?style=flat-square)
+![Architecture](https://img.shields.io/badge/arch-x64-111111?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.0.0-111111?style=flat-square)
+![Access](https://img.shields.io/badge/access-read--only-111111?style=flat-square)
+![Network](https://img.shields.io/badge/network-offline-111111?style=flat-square)
+![License](https://img.shields.io/badge/pricing-free-111111?style=flat-square)
 
-## Why PEfetch
+<br>
 
-Windows keeps a record of recently executed programs in Prefetch files. Those records answer practical questions: Which programs ran? When? How often? What did they touch? PEfetch makes those records readable and connects every observation back to where it came from in the file, so you can review the evidence yourself instead of relying on a black box.
+https://github.com/user-attachments/assets/5a14a39d-135a-4f9d-b2b4-dd0dd7619910
 
----
+</div>
 
-## What You Can Do
+## Overview
 
-- **Review execution history** — see which programs ran, their run counts, and their stored execution timestamps.
-- **Inspect file and folder references** — view the paths and directories recorded for each program, with classification and search filters.
-- **Follow a UTC timeline** — examine recorded events in chronological order, separated by type.
-- **Trace every detail** — open any record to see its decoded value and exact location in the Prefetch file.
-- **Review notable observations** — PEfetch runs a transparent heuristic rule engine and presents findings with context, not verdicts.
-- **Export reports** — save a self-contained HTML report, structured JSON, or CSV tables for further review.
-- **Work entirely offline** — no network connections, no telemetry, no accounts.
+PEfetch is an offline Windows forensic utility for analyzing Windows Prefetch (`.pf`) artifacts.
 
-PEfetch reads Prefetch files from Windows XP through Windows 11 and handles both compressed and uncompressed files.
+It extracts execution metadata, timestamps, run counts, and recorded file references, presenting them in a structured interface with traceable evidence.
 
----
+PEfetch reads existing Prefetch records without modifying the original files.
 
-## Download
+## Features
 
-Download the latest `PEfetch.exe` from the **Releases** page.
+- Execution history with program names, run counts, and stored timestamps
+- File and folder reference analysis with classification and search filters
+- Chronological UTC timeline with event categorization
+- Record inspection with decoded values and exact file offsets
+- Transparent heuristic analysis with severity and confidence indicators
+- HTML, JSON, and CSV report export
+- Support for compressed and uncompressed Prefetch files
+- Compatibility with Prefetch formats from Windows XP through Windows 11
+- Fully offline operation with no telemetry or network connections
 
-Requirements:
+## Analysis
 
-- Windows 10 or Windows 11 (64-bit)
-- Microsoft Edge WebView2 Runtime (normally already installed on Windows 10/11)
-- Administrator permission is requested so the default `C:\Windows\Prefetch` folder can be read
+PEfetch separates recorded evidence from heuristic interpretation.
 
-PEfetch is not code-signed, so Microsoft Defender SmartScreen may show a warning on first launch. Choose **More info → Run anyway** if you downloaded the file from this repository.
+Each finding provides:
 
----
+- Supporting evidence and source locations
+- Explanation of the observed pattern
+- Confidence and severity indicators
+- Potential benign explanations and limitations
+- Suggested follow-up investigation steps
+
+Findings are investigative leads, not definitive conclusions.
+
+## Requirements
+
+| Component | Requirement |
+| --- | --- |
+| OS | Windows 10 or Windows 11, x64 |
+| Runtime | [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) |
+| Privileges | Administrator recommended |
+| Input | Windows Prefetch `.pf` files |
+| Network | Not required |
 
 ## Getting Started
 
 1. Run `PEfetch.exe`.
-2. On the **Scan Prefetch** screen:
-   - **Choose folder** to select a folder such as `C:\Windows\Prefetch`,
-   - **Choose .pf files** to pick individual files, or
-   - drag and drop a folder or `.pf` files onto the page.
-3. Confirm the source and select **Start scan**.
-4. When the scan finishes, open the **Dashboard**, **Execution History**, **File References**, or **Anomaly Detection** pages.
-5. Export a report from the Dashboard or from the relevant analysis page.
+2. Open the **Scan Prefetch** screen.
+3. Select a source using one of the available methods:
+   - **Choose folder** — select a Prefetch directory.
+   - **Choose .pf files** — select individual artifacts.
+   - **Drag and drop** — drop folders or `.pf` files onto the interface.
+4. Confirm the selected source and click **Start scan**.
+5. Review the results through the Dashboard, Execution History, File References, or Anomaly Detection pages.
+6. Export reports when needed.
 
-Only Prefetch files are read. If a file is not a valid `.pf` file, it is listed with a reason and the rest of the scan continues.
-
----
-
-## Reading Findings
-
-PEfetch separates **recorded facts** from **heuristic inference**.
-
-Every finding shows:
-
-- the evidence it is based on, with file locations where applicable
-- meaning — what the pattern may indicate
-- confidence and severity, as prioritization signals
-- benign explanations and limitations
-- suggested next checks
-
-Important:
-
-- Findings are investigative leads, not conclusions.
-- Severity, confidence, and score are not probabilities of malicious behavior.
-- A program name or path alone never proves intent.
-- The absence of a finding does not mean the absence of activity.
-- PEfetch is not an antivirus, anti-cheat, or compliance scanner.
-
-Always corroborate a finding with other evidence before drawing conclusions.
-
----
+Invalid Prefetch files are reported with an explanation. Their presence does not interrupt the remaining scan.
 
 ## Reports
 
-| Format | Best for |
+| Format | Description |
 | --- | --- |
-| HTML | A self-contained, script-free report for reading, printing, or archiving |
-| JSON | Structured facts and inference for further processing |
-| CSV | Timeline, file-reference, and finding tables for spreadsheets or other tools |
+| HTML | Self-contained, script-free report for viewing, printing, and archiving |
+| JSON | Structured evidence and heuristic findings |
+| CSV | Timeline, file-reference, and finding tables |
 
-Reports are saved only to the location you confirm in the save dialog. Exports include paths and file names recorded in the evidence; handle them as carefully as the evidence itself.
+Reports are generated locally and saved to the destination selected by the user.
 
----
+## Forensic Notes
 
-## Privacy and Offline Operation
+- Modern Windows versions retain up to eight execution timestamps per Prefetch entry.
+- Run counts may exceed the number of retained timestamps.
+- Timeline entries represent retained records, not a complete execution history.
+- Recorded file references do not establish whether a file currently exists.
+- Timestamps are displayed in UTC without timezone conversion.
+- Heuristic scores are prioritization signals, not probabilities of malicious activity.
+- A missing finding does not establish that no activity occurred.
+- Findings should be corroborated using other artifacts such as Amcache, UserAssist, SRUM, and Windows event logs.
 
-- PEfetch does not connect to the internet.
-- No telemetry, analytics, accounts, or update checks.
-- No cloud services are required.
-- Evidence files are opened for reading only; originals are never renamed, rewritten, or deleted.
-- All parsing, analysis, and report generation happen locally on your machine.
+PEfetch is not an antivirus, anti-cheat, or compliance scanner.
 
----
+## Privacy & Security
 
-## Limitations
+- No internet connection required.
+- No telemetry, analytics, or account system.
+- No cloud processing or external services.
+- Original Prefetch files are opened for reading only.
+- No original evidence is renamed, rewritten, or deleted.
+- Parsing, analysis, and report generation happen locally.
 
-- On modern Windows, Prefetch keeps up to eight execution timestamps per program. The recorded run count can be much higher than the number of timeline entries.
-- Timeline entries show retained timestamps, not a complete execution history.
-- File references show paths recorded inside Prefetch artifacts; they do not prove that a file currently exists on disk.
-- Timestamps are displayed in UTC exactly as recorded, without timezone conversion. The recorded write precision depends on the system timer.
-- Heuristic findings depend on recorded paths, timestamps, and counters and should be checked against other artifacts (for example Amcache, UserAssist, SRUM, or event logs).
-- Nonstandard volume blocks may produce warnings instead of decoded values.
+## Download
 
----
+Download the latest `PEfetch.exe` from the **[Releases](https://github.com/katexd1337/pefetch/releases)** page.
+
+> PEfetch is not code-signed. Windows SmartScreen may display a warning when launching the executable for the first time. Only run software obtained from a source you trust.
 
 ## Developer
 
-PEfetch is developed by **HEXAC**.
+Developed by **HEXAC**.
 
-Third-party component notices are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Third-party component notices are available in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
