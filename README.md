@@ -16,7 +16,7 @@ A Windows Prefetch artifact analyzer for examining program execution history and
 
 <br>
 
-https://github.com/user-attachments/assets/5a14a39d-135a-4f9d-b2b4-dd0dd7619910
+https://github.com/user-attachments/assets/f77570f3-db66-4377-b853-40edb2b7dfa5
 
 </div>
 
